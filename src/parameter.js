@@ -113,6 +113,26 @@ class value_monitor
 };
 
 /**
+  * A parameter for editing a number
+  */
+function ParamNumber(props) {
+    const [ value, setValue ] = useState();
+    const { parameter, on_update } = props;
+
+    const debouncer = useRef(new value_debouncer(on_update, setValue));
+
+    return (
+        <span className="parameter">
+            <input
+                type="number"
+                value={value || parameter.value}
+                onChange={(event) => debouncer.current.set_value(parseInt(event.target.value))}
+            />
+        </span>
+    )
+}
+
+/**
   * A parameter showing a simple text field
   */
 function ParamString(props) {
@@ -480,6 +500,16 @@ function Parameter(props) {
             } else if (param.valuetype === "ParamText") {
                 return (
                     <ParamText
+                        parameter={param}
+                        view={props.view}
+                        name={props.name}
+                        readonly={props.readonly}
+                        on_update={(value) => handle_update(value)}
+                    />
+                )
+            } else if (param.valuetype === "ParamNumber") {
+                return (
+                    <ParamNumber
                         parameter={param}
                         view={props.view}
                         name={props.name}

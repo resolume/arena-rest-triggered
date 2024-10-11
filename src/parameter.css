@@ -19,7 +19,12 @@
 }
 
 .parameter input[type=number] {
+    margin-left: 5px;
     -moz-appearance:textfield; /* Firefox */
+}
+
+.parameter input[type=number]:focus {
+    background: #080808;
 }
 
 .parameter.spinner {
