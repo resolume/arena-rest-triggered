@@ -129,12 +129,14 @@ body {
 /**~~~~~~COLUMNS~~~~~~~**/
 
 .column {
-    width: 100px;
+    position: relative;
+    width: 80px;
     height: 20px;
     text-align: center;
     margin-right: 5px;
     margin-bottom: 5px;
     padding-top: 5px;
+    padding-left: 20px;
     background-color: #2A2A2A;
     border-top-left-radius: 5px;
     border-top-right-radius: 5px;
@@ -144,7 +146,23 @@ body {
     background-color: #50504f;  
 }
 
-.column.connected {
+.column span {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    border-top-left-radius: 4px;
+    display: inline-block;
+    padding: 0px 4px 3px 5px;
+    background-color: #292929;
+    border: 2px solid #292929;
+    color: white;
+}
+
+.column span:hover {
+    border-color: #808080;
+}
+
+.column.selected {
     background-color: #80ffd2;
     color: #1b1b1b;
 }

@@ -7,9 +7,10 @@ import ContextMenu from './context_menu.js';
 /**
   * Component rendering a column within the composition
   */
-function Column({ id, index, name, connected }) {
+function Column({ id, index, name, connected, selected }) {
     const context = useContext(ResolumeContext);
     const connect = down => context.action('trigger', `/composition/columns/by-id/${id}/connect`, down);
+    const select  = () => context.action('trigger', `/composition/columns/by-id/${id}/select`);
 
     const menu_options = {
         'Add':                      { action: () => context.post('/composition/columns/add')            },
@@ -17,17 +18,19 @@ function Column({ id, index, name, connected }) {
     };
 
     return (
-        <ParameterMonitor.Single parameter={connected} render={connected => (
+        <ParameterMonitor.Single parameter={selected} render={selected => (
             <ParameterMonitor.Single parameter={name} render={name => (
                 <ContextMenu
                     name={name.value.replace(/#/g, index+1)}
                     options={menu_options}
                 >
                     <div
-                        className={`column ${connected.value ? 'connected' : ''}`}
-                        onMouseDown={() => connect(true)}
-                        onMouseUp={() => connect(false)}
+                        className={`column ${selected.value ? 'selected' : ''}`}
+                        onClick={select}
                     >
+                        <span onMouseDown={() => connect(true)} onMouseUp={() => connect(false)}>
+                            ▶
+                        </span>
                         {name.value.replace(/#/g, index+1)}
                     </div>
                 </ContextMenu>
@@ -44,6 +47,7 @@ Column.propTypes = {
     index: PropTypes.number.isRequired,
     name: PropTypes.object.isRequired,
     connected: PropTypes.object.isRequired,
+    selected: PropTypes.object.isRequired,
 }
 
 export default Column;

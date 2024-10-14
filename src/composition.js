@@ -28,6 +28,7 @@ function Composition() {
             index={index}
             name={column.name}
             connected={column.connected}
+            selected={column.selected}
         />
     );
 
@@ -106,6 +107,7 @@ function Composition() {
                         index={index}
                         name={column.name}
                         connected={column.connected}
+                        selected={column.selected}
                     />
                 ));
 
