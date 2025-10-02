@@ -36,7 +36,7 @@ function Effect(props) {
                     params={props.mixer}
                 />
             }
-            {expanded &&
+            {expanded && props.params &&
                 <Parameters
                     key={`params_${props.name}`}
                     name={props.name}
