@@ -27,6 +27,8 @@ function Clip(props) {
         // close the picker
         setThumbnailPicker(false);
 
+        if (context.readOnly) return;
+
         // create the data to post
         const data = new FormData();
         data.append('file', file);
@@ -38,7 +40,8 @@ function Clip(props) {
         });
     };
 
-    let menu_options = {
+    // in read-only mode, don't show context menu options
+    let menu_options = context.readOnly ? {} : {
         'Beat Snap':                { param: props.beatsnap                                                             },
         'Transport':                { param: props.transporttype                                                        },
         'Target':                   { param: props.target                                                               },
@@ -51,7 +54,7 @@ function Clip(props) {
     };
 
     /* Add 'Resize' option to menu if clip has video track */
-    if (props.video)
+    if (props.video && !context.readOnly)
         menu_options['Resize'] = { param: props.video.resize };
 
     /**
@@ -65,14 +68,20 @@ function Clip(props) {
 
     const name = props.name.value.length > 12 ? props.name.value.substring(0,11) + "..." : props.name.value;
 
-    const select = () => context.action('trigger', `/composition/clips/by-id/${props.id}/select`);
+    const select = () => {
+        if (context.readOnly) return;
+        context.action('trigger', `/composition/clips/by-id/${props.id}/select`);
+    };
 
     const drop = (event) => {
         event.preventDefault();
+        if (context.readOnly) return;
         context.post(`/composition/clips/by-id/${props.id}/${event.dataTransfer.getData('path')}`, event.dataTransfer.getData('object'));
     };
 
     const connect = down => {
+        if (context.readOnly) return;
+
         // don't send the release event twice
         // in a row without a connect in between
         if (!mouseDown && !down) {

@@ -9,10 +9,17 @@ import ContextMenu from './context_menu.js';
   */
 function Column({ id, index, name, connected, selected }) {
     const context = useContext(ResolumeContext);
-    const connect = down => context.action('trigger', `/composition/columns/by-id/${id}/connect`, down);
-    const select  = () => context.action('trigger', `/composition/columns/by-id/${id}/select`);
+    const connect = down => {
+        if (context.readOnly) return;
+        context.action('trigger', `/composition/columns/by-id/${id}/connect`, down);
+    };
+    const select  = () => {
+        if (context.readOnly) return;
+        context.action('trigger', `/composition/columns/by-id/${id}/select`);
+    };
 
-    const menu_options = {
+    // in read-only mode, don't show context menu options
+    const menu_options = context.readOnly ? {} : {
         'Add':                      { action: () => context.post('/composition/columns/add')            },
         'Remove':                   { action: () => context.remove(`/composition/columns/by-id/${id}`)  },
     };

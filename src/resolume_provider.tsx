@@ -16,6 +16,7 @@ type ResolumeContextParameters = {
     children: React.ReactNode,
     host: string,
     port: number,
+    readOnly?: boolean,
 }
 
 export const ResolumeContext = createContext<ResolumeContextProperties | undefined>(undefined);
@@ -206,7 +207,8 @@ function ResolumeProvider(props: ResolumeContextParameters) {
         parameters,     // the parameter collection
         product,        // information on the product we are connected to
         transport,      // the transport for communicating with the backend
-        clip_url        // get the url for a given clip
+        clip_url,       // get the url for a given clip
+        readOnly: props.readOnly || false,  // whether the UI is in read-only mode
     };
 
     return (

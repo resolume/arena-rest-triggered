@@ -19,8 +19,12 @@ function get_option(production, development, fallback) {
 const host = get_option(window.location.hostname, process.env.REACT_APP_HOST, '127.0.0.1');
 const port = parseInt(get_option(window.location.port, process.env.REACT_APP_PORT, 8080), 10);
 
+// read-only mode can be enabled via environment variable or URL parameter (?readOnly=true)
+const urlParams = new URLSearchParams(window.location.search);
+const readOnly = process.env.REACT_APP_READ_ONLY === 'true' || urlParams.get('readOnly') === 'true';
+
 ReactDOM.render(
-    <ResolumeProvider host={host} port={port}>
+    <ResolumeProvider host={host} port={port} readOnly={readOnly}>
         <Composition host={host} port={port} />
     </ResolumeProvider>,
     document.getElementById('grid')
